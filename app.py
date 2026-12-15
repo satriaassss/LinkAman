@@ -2,6 +2,7 @@
 """LinkAman Flask application. Model artifacts and feature extractor are inference-only."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import logging
 import re
@@ -39,9 +40,20 @@ def create_app(config_class=Config):
         logger.exception("Gagal membaca model_card.json")
         app.extensions["linkaman_model_card"] = {}
 
+    default_bundle_dir = (Path(__file__).resolve().parent / "models" / "flask_bundle").resolve()
+
     # Memuat model dan feature extractor tanpa training ulang
     try:
-        import linkaman_features as lf
+        if model_dir == default_bundle_dir:
+            from models.flask_bundle import linkaman_features as lf
+        else:
+            spec = importlib.util.spec_from_file_location(
+                "linkaman_features", model_dir / "linkaman_features.py"
+            )
+            if spec is None or spec.loader is None:
+                raise RuntimeError(f"Gagal memuat linkaman_features.py dari {model_dir}")
+            lf = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(lf)
 
         with (model_dir / "feature_columns.json").open(encoding="utf-8") as f:
             feature_columns = json.load(f)
@@ -180,8 +192,8 @@ def create_app(config_class=Config):
                 400
             )
 
-        # Validasi skema URL sebelum normalisasi.
-        # Hanya HTTP dan HTTPS yang diperbolehkan.
+        # Validasi skema URL.
+        # Hanya HTTP dan HTTPS yang diperbolehkan jika skema ditulis.
         scheme_match = re.match(
             r"^([A-Za-z][A-Za-z0-9+.-]*):",
             raw_url
@@ -189,22 +201,26 @@ def create_app(config_class=Config):
 
         if scheme_match:
             supplied_scheme = scheme_match.group(1).lower()
-            remainder = raw_url[scheme_match.end():]
 
-            # Tetap izinkan format host:port seperti localhost:5000.
-            is_host_port = (
-                remainder.isdigit()
-                and "." not in supplied_scheme
-            )
-
-            if supplied_scheme not in ("http", "https") and not is_host_port:
+            if supplied_scheme not in ("http", "https"):
                 return json_error(
                     "Hanya URL HTTP atau HTTPS yang dapat diperiksa.",
                     422
                 )
 
-        # Tambahkan HTTP jika skema belum diberikan.
-        url = raw_url if "://" in raw_url else "http://" + raw_url
+            # Skema harus ditulis lengkap, misalnya https://
+            if not raw_url.lower().startswith(("http://", "https://")):
+                return json_error(
+                    "Format URL tidak valid. Gunakan http:// atau https://.",
+                    422
+                )
+
+        # Jika skema tidak diberikan, tambahkan HTTP.
+        url = (
+            raw_url
+            if raw_url.lower().startswith(("http://", "https://"))
+            else "http://" + raw_url
+        )
 
         lf = app.extensions["linkaman_features"]
 
@@ -217,11 +233,20 @@ def create_app(config_class=Config):
         try:
             parsed = urlsplit(url)
 
-            if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname:
+            if (
+                parsed.scheme.lower() not in ("http", "https")
+                or not parsed.hostname
+            ):
                 return json_error(
                     "Hanya URL HTTP atau HTTPS yang dapat diperiksa.",
                     422
                 )
+
+            # Memastikan format port valid jika port dicantumkan.
+            try:
+                parsed.port
+            except ValueError:
+                return json_error("Port URL tidak valid.", 422)
 
             # Ekstraksi fitur menggunakan modul asli.
             features = lf.extract_features(url)
