@@ -1,0 +1,8 @@
+# Versi ML mengikuti catatan training pada model_card.json.
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.5.3
+tldextract==5.4.0
+Flask>=3.1,<4
+pytest>=8,<10

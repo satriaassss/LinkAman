@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DDEFFA"><meta name="description" content="LinkAman membantu memeriksa indikasi phishing berdasarkan karakteristik URL.">
+  <title>{% block title %}LinkAman{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <main class="app-shell">
+    <header class="navbar">
+      <a class="brand" href="{{ url_for('dashboard') }}" aria-label="LinkAman Dashboard"><span class="brand-mark">L</span><span>Link<span class="brand-accent">Aman</span><small>URL SECURITY CHECK</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a class="{% if active == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('dashboard') }}#scanner">Scan URL</a>
+        <a class="{% if active == 'history' %}active{% endif %}" href="{{ url_for('history_page') }}">Riwayat</a>
+        <a class="{% if active == 'evaluation' %}active{% endif %}" href="{{ url_for('evaluation_page') }}">Evaluasi Model</a>
+        <a class="{% if active == 'about' %}active{% endif %}" href="{{ url_for('about_page') }}">Tentang</a>
+      </nav>
+    </header>
+    <div class="page-content">{% block content %}{% endblock %}</div>
+    <footer class="footer"><span>© 2026 LinkAman</span><span>URL-based phishing detection · Random Forest</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body></html>

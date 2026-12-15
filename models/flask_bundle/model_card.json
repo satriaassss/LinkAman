@@ -1,0 +1,75 @@
+{
+  "project": "LinkAman - deteksi website phishing berdasarkan karakteristik URL",
+  "best_model": "Random Forest",
+  "selection_rule": "F1 phishing tertinggi; jika selisih <= 0.001 maka recall phishing tertinggi",
+  "best_params": {
+    "n_estimators": 300,
+    "min_samples_split": 10,
+    "min_samples_leaf": 1,
+    "max_depth": 30
+  },
+  "label_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "feature_columns": [
+    "url_length",
+    "hostname_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "slash_count",
+    "digit_count",
+    "special_char_count",
+    "subdomain_count",
+    "has_ip_address",
+    "has_https",
+    "has_at_symbol",
+    "has_suspicious_keyword",
+    "has_url_shortener",
+    "domain_has_digit",
+    "underscore_count",
+    "percent_encoding_count",
+    "path_depth"
+  ],
+  "test_metrics_random_split": {
+    "Accuracy": 0.9981424941819501,
+    "Precision (phishing)": 0.9995958779551425,
+    "Recall (phishing)": 0.996023556651734,
+    "F1 (phishing)": 0.9978065199304137,
+    "F1 (macro)": 0.9980978684708817,
+    "ROC-AUC": 0.9985787979869617,
+    "False Positive Rate": 0.00029662588060808305,
+    "False Negative Rate": 0.003976443348265969,
+    "Waktu prediksi (ms/1000 URL)": 47.815231126793876
+  },
+  "test_metrics_domain_split": {
+    "Accuracy": 0.9960222429678938,
+    "Precision (phishing)": 0.999818247909851,
+    "Recall (phishing)": 0.9913497927554514,
+    "F1 (phishing)": 0.9955660121255995,
+    "F1 (macro)": 0.9959796791085822,
+    "ROC-AUC": 0.9984450477732572,
+    "Specificity (legitimate)": 0.9998522786025555,
+    "False Positive Rate": 0.00014772139744441981,
+    "False Negative Rate": 0.008650207244548567,
+    "TN": 27074.0,
+    "FP": 4.0,
+    "FN": 192.0,
+    "TP": 22004.0,
+    "Waktu prediksi (ms/1000 URL)": 14.391014917275104
+  },
+  "n_train": 187345,
+  "n_test": 46837,
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "tldextract": "5.4.0"
+  },
+  "has_predict_proba": true,
+  "note": "URL harus diberi skema http/https sebelum diekstraksi; tanpa skema, has_https akan = 0."
+}
