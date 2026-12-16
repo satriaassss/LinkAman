@@ -1,5 +1,31 @@
 {% extends 'base.html' %}{% block title %}Riwayat · LinkAman{% endblock %}{% block content %}
-<section class="page-heading"><span class="eyebrow">SCAN ARCHIVE</span><h1>Riwayat pemeriksaan</h1><p class="lead">Telusuri hasil pemeriksaan URL yang tersimpan di perangkat ini.</p></section>
-<section class="card table-card"><div class="toolbar"><div class="search-box"><span>⌕</span><input id="historySearch" type="search" placeholder="Cari URL..." aria-label="Cari URL"></div><select id="historyFilter" aria-label="Filter status"><option value="all">Semua status</option><option value="phishing">Phishing</option><option value="legitimate">Legitimate</option></select><button class="btn btn-danger-outline" id="deleteAll">Hapus semua</button></div><div id="historyContent"><div class="empty-state"><div class="empty-icon">◷</div><h3>Memuat riwayat...</h3></div></div><div class="pagination" id="pagination"></div></section>
-<div class="modal-backdrop" id="detailModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button type="button" class="modal-close" id="closeModal" aria-label="Tutup">×</button><span class="eyebrow">SCAN DETAIL</span><h2 id="modalTitle">Detail pemeriksaan</h2><div id="modalBody"></div></section></div>
-{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}" defer></script>{% endblock %}
+<section class="page-heading"><span class="eyebrow">SCAN ARCHIVE</span>
+    <h1>Riwayat pemeriksaan</h1>
+    <p class="lead">Telusuri hasil pemeriksaan URL yang tersimpan di perangkat ini.</p>
+</section>
+<section class="card table-card">
+    <div class="toolbar">
+        <div class="search-box"><span>⌕</span><input id="historySearch" type="search" placeholder="Cari URL..."
+                aria-label="Cari URL"></div><select id="historyFilter" aria-label="Filter status">
+            <option value="all">Semua status</option>
+            <option value="phishing">Phishing</option>
+            <option value="legitimate">Legitimate</option>
+        </select><button class="btn btn-danger-outline" id="deleteAll">Hapus semua</button>
+    </div>
+    <div id="historyContent">
+        <div class="empty-state">
+            <div class="empty-icon">◷</div>
+            <h3>Memuat riwayat...</h3>
+        </div>
+    </div>
+    <div class="pagination" id="pagination"></div>
+</section>
+<div class="modal-backdrop" id="detailModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button type="button"
+            class="modal-close" id="closeModal" aria-label="Tutup">×</button><span class="eyebrow">SCAN DETAIL</span>
+        <h2 id="modalTitle">Detail pemeriksaan</h2>
+        <div id="modalBody"></div>
+    </section>
+</div>
+{% endblock %}{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}" defer></script>{% endblock %}

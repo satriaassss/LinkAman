@@ -160,6 +160,7 @@ body {
 .page-content {
     min-height: calc(100vh - 150px);
 }
+
 .navbar,
 .page-content,
 .footer {
@@ -1260,6 +1261,182 @@ h3 {
     margin: 7px 0
 }
 
+.developers-section {
+    margin-top: 36px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border)
+}
+
+.developers-header h2 {
+    font-size: 26px;
+    line-height: 1.22;
+    letter-spacing: -.9px;
+    margin: 10px 0 8px;
+    font-weight: 700
+}
+
+.developers-subtitle {
+    font-size: var(--font-size-body);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 660px;
+    margin: 0
+}
+
+.developers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px
+}
+
+.developer-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--gradient-panel);
+    transition: border-color var(--motion-normal) var(--motion-ease), box-shadow var(--motion-normal) var(--motion-ease), transform var(--motion-normal) var(--motion-ease)
+}
+
+.developer-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 10px 28px rgba(28, 48, 62, .07);
+    transform: translateY(-2px)
+}
+
+.developer-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.developer-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    color: var(--color-text-secondary)
+}
+
+.developer-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #90bc45
+}
+
+.developer-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-md);
+    background: var(--color-background-soft);
+    color: var(--color-info-ink);
+    flex-shrink: 0
+}
+
+.developer-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px
+}
+
+.developer-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(216, 255, 53, .28);
+    border: 1px solid rgba(144, 188, 69, .35);
+    color: var(--color-primary-ink);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    flex-shrink: 0
+}
+
+.developer-meta {
+    min-width: 0
+}
+
+.developer-name {
+    font-size: var(--font-size-h3);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.3px;
+    color: var(--color-text);
+    margin: 0 0 4px
+}
+
+.developer-id {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+    margin: 0
+}
+
+.affiliation-card {
+    margin-top: 18px;
+    padding: 20px 24px;
+    background: var(--color-surface-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px
+}
+
+.affiliation-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0
+}
+
+.affiliation-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-info-ink);
+    flex-shrink: 0
+}
+
+.affiliation-details {
+    min-width: 0
+}
+
+.affiliation-program {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.35
+}
+
+.affiliation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--color-text-secondary)
+}
+
+.affiliation-sep {
+    color: var(--color-text-muted)
+}
+
 code {
     font-size: .9em;
     background: var(--color-surface-soft);
@@ -1334,13 +1511,13 @@ code {
         scroll-behavior: auto
     }
 
-.app-shell {
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    border: none;
-    border-radius: 0;
-}
+    .app-shell {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
 
     .navbar {
         min-height: 70px;
@@ -1467,6 +1644,31 @@ code {
 
     .about-main {
         grid-column: auto
+    }
+
+    .developers-section {
+        margin-top: 28px;
+        padding-top: 24px
+    }
+
+    .developers-header h2 {
+        font-size: 22px
+    }
+
+    .developers-grid {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+
+    .developer-card {
+        padding: 20px
+    }
+
+    .affiliation-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px
     }
 
     .data-table {

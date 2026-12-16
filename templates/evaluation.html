@@ -1,4 +1,10 @@
 {% extends 'base.html' %}{% block title %}Evaluasi Model · LinkAman{% endblock %}{% block content %}
-<section class="page-heading"><span class="eyebrow">MODEL PERFORMANCE</span><h1>Evaluasi model</h1><p class="lead">Ringkasan performa berdasarkan catatan evaluasi penelitian yang disertakan bersama model.</p></section>
-<div id="evaluationRoot"><div class="card empty-state">Memuat data evaluasi...</div></div>
-{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/evaluation.js') }}" defer></script>{% endblock %}
+<section class="page-heading"><span class="eyebrow">MODEL PERFORMANCE</span>
+    <h1>Evaluasi model</h1>
+    <p class="lead">Ringkasan performa berdasarkan catatan evaluasi penelitian yang disertakan bersama model.</p>
+</section>
+<div id="evaluationRoot">
+    <div class="card empty-state">Memuat data evaluasi...</div>
+</div>
+{% endblock %}{% block scripts %}
+<script src="{{ url_for('static', filename='js/evaluation.js') }}" defer></script>{% endblock %}
