@@ -77,6 +77,10 @@
     box-sizing: border-box
 }
 
+[hidden] {
+    display: none !important
+}
+
 html {
     color-scheme: light;
     scroll-behavior: smooth
@@ -1083,12 +1087,33 @@ h3 {
 
 .modal-close {
     position: absolute;
-    right: 18px;
-    top: 14px;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
     border: 0;
+    border-radius: 50%;
     background: transparent;
-    font-size: 24px;
-    color: var(--color-text-secondary)
+
+    color: var(--color-text-secondary);
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.modal-close:hover {
+    background: #f2f5f7;
+    color: #17191b;
 }
 
 .detail-row {

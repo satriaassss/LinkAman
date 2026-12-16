@@ -93,16 +93,16 @@ Tidak ada training, tuning, perubahan label mapping, perubahan fitur, API reputa
 
 ## Endpoint API
 
-| Method | Endpoint | Fungsi |
-|---|---|---|
-| POST | `/api/predict` | Prediksi URL dan simpan riwayat |
-| GET | `/api/history` | Riwayat dengan `page`, `per_page`, `search`, `status` |
-| GET | `/api/history/<id>` | Detail riwayat |
-| DELETE | `/api/history/<id>` | Hapus satu riwayat |
-| DELETE | `/api/history` | Hapus seluruh riwayat |
-| GET | `/api/stats` | Statistik dari SQLite |
-| GET | `/api/evaluation` | Evaluasi yang tersedia pada model card |
-| GET | `/api/health` | Status pemuatan model |
+| Method | Endpoint            | Fungsi                                                |
+| ------ | ------------------- | ----------------------------------------------------- |
+| POST   | `/api/predict`      | Prediksi URL dan simpan riwayat                       |
+| GET    | `/api/history`      | Riwayat dengan `page`, `per_page`, `search`, `status` |
+| GET    | `/api/history/<id>` | Detail riwayat                                        |
+| DELETE | `/api/history/<id>` | Hapus satu riwayat                                    |
+| DELETE | `/api/history`      | Hapus seluruh riwayat                                 |
+| GET    | `/api/stats`        | Statistik dari SQLite                                 |
+| GET    | `/api/evaluation`   | Evaluasi yang tersedia pada model card                |
+| GET    | `/api/health`       | Status pemuatan model                                 |
 
 Contoh request:
 
