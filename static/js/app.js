@@ -1,12 +1,28 @@
 (() => {
   const toggle = document.getElementById("menuToggle");
   const nav = document.getElementById("navLinks");
-  if (toggle && nav)
+  function closeMenu() {
+    if (!toggle || !nav) return;
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "☰";
+  }
+  if (toggle && nav) {
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
       toggle.textContent = open ? "×" : "☰";
     });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeMenu());
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) closeMenu();
+    });
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) closeMenu();
+    });
+  }
   window.LinkAman = {
     escapeHTML(value) {
       return String(value ?? "").replace(

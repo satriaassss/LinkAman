@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>if (!('onpagereveal' in window)) document.documentElement.classList.add('vt-fallback');</script>
   {% block head %}{% endblock %}
 </head>
 
@@ -22,12 +23,12 @@
             CHECK</small></span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-        <a class="{% if active == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="{% if active == 'dashboard' %}active{% endif %}"{% if active == 'dashboard' %} aria-current="page"{% endif %} href="{{ url_for('dashboard') }}">Dashboard</a>
         <a href="{{ url_for('dashboard') }}#scanner">Scan URL</a>
-        <a class="{% if active == 'history' %}active{% endif %}" href="{{ url_for('history_page') }}">Riwayat</a>
-        <a class="{% if active == 'evaluation' %}active{% endif %}" href="{{ url_for('evaluation_page') }}">Evaluasi
+        <a class="{% if active == 'history' %}active{% endif %}"{% if active == 'history' %} aria-current="page"{% endif %} href="{{ url_for('history_page') }}">Riwayat</a>
+        <a class="{% if active == 'evaluation' %}active{% endif %}"{% if active == 'evaluation' %} aria-current="page"{% endif %} href="{{ url_for('evaluation_page') }}">Evaluasi
           Model</a>
-        <a class="{% if active == 'about' %}active{% endif %}" href="{{ url_for('about_page') }}">Tentang</a>
+        <a class="{% if active == 'about' %}active{% endif %}"{% if active == 'about' %} aria-current="page"{% endif %} href="{{ url_for('about_page') }}">Tentang</a>
       </nav>
     </header>
     <div class="page-content">{% block content %}{% endblock %}</div>
