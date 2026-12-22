@@ -510,9 +510,13 @@ def create_app(config_class=Config):
     @app.get("/api/evaluation")
     def evaluation():
 
-        card = app.extensions.get(
-            "linkaman_model_card",
-            {}
+        card = app.extensions.get("linkaman_model_card", {})
+        logger.info(
+            "Model %s dimuat dari %s | set fitur: %s | %d fitur.",
+            type(model.steps[-1][1]).__name__,
+            model_dir,
+            card.get("feature_set", "tidak tercatat (model lama)"),
+            len(feature_columns),
         )
 
         random_split = card.get(

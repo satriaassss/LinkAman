@@ -1,0 +1,17 @@
+[
+  "url_length",
+  "hostname_length",
+  "domain_length",
+  "dot_count",
+  "hyphen_count",
+  "digit_count",
+  "special_char_count",
+  "subdomain_count",
+  "has_ip_address",
+  "has_https",
+  "has_at_symbol",
+  "has_suspicious_keyword",
+  "has_url_shortener",
+  "domain_has_digit",
+  "underscore_count"
+]

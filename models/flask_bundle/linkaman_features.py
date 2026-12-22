@@ -40,7 +40,7 @@ URL_SHORTENERS = frozenset({
 # Karakter khusus (selain titik, hubung, garis miring, underscore yang dihitung terpisah)
 SPECIAL_CHARS = frozenset("?=&%@#$!~+*,;")
 
-FEATURE_COLUMNS = [
+ALL_FEATURE_COLUMNS = [
     "url_length",
     "hostname_length",
     "domain_length",
@@ -62,6 +62,19 @@ FEATURE_COLUMNS = [
     "percent_encoding_count",
     "path_depth",
 ]
+
+# Fitur level-host: dihitung HANYA dari skema + host (path/query/fragment diabaikan).
+# Alasan: pada PhiUSIIL, URL legitimate hampir selalu tanpa path, sehingga fitur berbasis path
+# (path_length, slash_count, dst.) menjadi "jalan pintas" (shortcut) dan bukan sinyal phishing nyata.
+PATH_DEPENDENT_FEATURES = ("path_length", "query_length", "slash_count", "path_depth", "percent_encoding_count")
+HOST_FEATURE_COLUMNS = [c for c in ALL_FEATURE_COLUMNS if c not in PATH_DEPENDENT_FEATURES]
+
+FEATURE_SETS = {"full": ALL_FEATURE_COLUMNS, "host": HOST_FEATURE_COLUMNS}
+
+# Set fitur aktif secara default. Salinan modul di folder flask_bundle menimpa nilai ini
+# (oleh Notebook 04) sesuai model yang disimpan, sehingga aplikasi Flask tidak perlu diubah.
+ACTIVE_FEATURE_SET = "host"
+FEATURE_COLUMNS = FEATURE_SETS[ACTIVE_FEATURE_SET]
 
 _PCT_RE = re.compile(r"%[0-9a-fA-F]{2}")
 _IP_PART_RE = re.compile(r"^(0x[0-9a-fA-F]+|\d+)$")           # bagian IP: desimal atau heksadesimal
@@ -166,9 +179,27 @@ def get_registered_domain(url: str) -> str:
         return ""
 
 
-def extract_features(url: str) -> dict:
-    """Ekstraksi 20 fitur numerik dari satu URL. Urutan kunci = FEATURE_COLUMNS."""
+def canonicalize_for_features(url: str, scope: str) -> str:
+    """Bentuk kanonik URL sebelum fitur dihitung.
+    - scope 'host': hanya skema + netloc (path, query, fragment dibuang).
+    - scope 'full': garis miring penutup pada URL tanpa path/query/fragment dibuang,
+      sehingga 'https://a.com/' dan 'https://a.com' menghasilkan fitur identik."""
     raw = url.strip()
+    parts = urlsplit(_ensure_scheme(raw))
+    if scope == "host":
+        return f"{parts.scheme.lower()}://{parts.netloc}"
+    if parts.path == "/" and not parts.query and not parts.fragment and raw.endswith("/"):
+        return raw[:-1]
+    return raw
+
+
+def extract_features(url: str, scope=None) -> dict:
+    """Ekstraksi fitur numerik dari satu URL. scope: 'full' (20 fitur) atau 'host' (15 fitur);
+    None = ACTIVE_FEATURE_SET. Urutan kunci = FEATURE_SETS[scope]."""
+    scope = scope or ACTIVE_FEATURE_SET
+    if scope not in FEATURE_SETS:
+        raise ValueError(f"scope tidak dikenal: {scope}")
+    raw = canonicalize_for_features(url, scope)
     p = parse_url(raw)
     low = raw.lower()
 
@@ -197,11 +228,12 @@ def extract_features(url: str) -> dict:
         "percent_encoding_count": len(_PCT_RE.findall(raw)),
         "path_depth": len(path_segments),
     }
-    return {k: feats[k] for k in FEATURE_COLUMNS}
+    return {k: feats[k] for k in FEATURE_SETS[scope]}
 
 
-def extract_features_batch(urls):
-    """Ekstraksi fitur untuk iterable URL -> pandas.DataFrame (kolom = FEATURE_COLUMNS)."""
+def extract_features_batch(urls, scope=None):
+    """Ekstraksi fitur untuk iterable URL -> pandas.DataFrame (kolom = FEATURE_SETS[scope])."""
     import pandas as pd
-    rows = [extract_features(u) for u in urls]
-    return pd.DataFrame(rows, columns=FEATURE_COLUMNS)
+    scope = scope or ACTIVE_FEATURE_SET
+    rows = [extract_features(u, scope) for u in urls]
+    return pd.DataFrame(rows, columns=FEATURE_SETS[scope])

@@ -1,0 +1,62 @@
+{
+  "project": "LinkAman - deteksi website phishing berdasarkan karakteristik URL",
+  "best_model": "Random Forest",
+  "selection_rule": "F1 phishing tertinggi; jika selisih <= 0.001 maka recall phishing tertinggi",
+  "best_params": {
+    "n_estimators": 100,
+    "min_samples_split": 5,
+    "min_samples_leaf": 1,
+    "max_depth": 20
+  },
+  "label_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "feature_columns": [
+    "url_length",
+    "hostname_length",
+    "domain_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "special_char_count",
+    "subdomain_count",
+    "has_ip_address",
+    "has_https",
+    "has_at_symbol",
+    "has_suspicious_keyword",
+    "has_url_shortener",
+    "domain_has_digit",
+    "underscore_count"
+  ],
+  "feature_set": "host",
+  "primary_split": "domain",
+  "test_metrics_random_split": {},
+  "test_metrics_domain_split": {
+    "Accuracy": 0.9923286114380809,
+    "Precision (phishing)": 0.9977641905457201,
+    "Recall (phishing)": 0.9851775094611642,
+    "F1 (phishing)": 0.9914309031556039,
+    "F1 (macro)": 0.9922434844971935,
+    "ROC-AUC": 0.994314671214537,
+    "Specificity (legitimate)": 0.9981904128813058,
+    "False Positive Rate": 0.001809587118694143,
+    "False Negative Rate": 0.014822490538835826,
+    "TN": 27029.0,
+    "FP": 49.0,
+    "FN": 329.0,
+    "TP": 21867.0,
+    "Waktu prediksi (ms/1000 URL)": 9.704048420579014
+  },
+  "n_train": 184908,
+  "n_test": 49274,
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "tldextract": "5.4.0"
+  },
+  "has_predict_proba": true,
+  "note": "URL harus diberi skema http/https sebelum diekstraksi; tanpa skema, has_https akan = 0."
+}
