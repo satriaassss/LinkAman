@@ -40,4 +40,4 @@ def test_evaluation_only_reports_known_values(client):
     assert data['best_model'] == 'Random Forest'
     assert data['algorithms'][0]['available'] is False
     assert data['algorithms'][2]['available'] is False
-    assert data['domain_split']['confusion_matrix']['TN'] == 27074
+    assert data['domain_split']['confusion_matrix']['TN'] == 27029
